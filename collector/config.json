@@ -1,0 +1,15 @@
+{
+    "mock": false,
+    "version_type": "alpha",
+    "MR": {
+        "dependencies": [
+            "TODO"
+        ],
+        "optional": [
+        ],
+        "project_id": "TODO"
+    },
+    "CF": {
+        "project_id": "TODO"
+    }
+}

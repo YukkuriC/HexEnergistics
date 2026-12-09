@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "hex_ae",
+  "version": "${version}",
+  "name": "Hex Energistics",
+  "description": "Link and manipulate your ME Network using HexCasting",
+  "authors": [
+    "YukkuriC"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/TODO",
+    "sources": "https://github.com/YukkuriC/TODO",
+    "issues": "https://github.com/YukkuriC/TODO/issues"
+  },
+  "license": "MIT",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.yukkuric.hex_ae.fabric.HexEnergisticsFabric"
+    ],
+    "client": [
+      "io.yukkuric.hex_ae.fabric.client.HexEnergisticsFabricClient"
+    ]
+  },
+  "mixins": [
+    "hex_ae.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "*",
+    "java": "*",
+    "hexcasting": ">=0"
+  },
+  "suggests": {}
+}
