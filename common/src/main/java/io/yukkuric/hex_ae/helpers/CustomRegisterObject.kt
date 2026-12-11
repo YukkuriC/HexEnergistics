@@ -5,6 +5,9 @@ import net.minecraft.resources.ResourceLocation
 
 open class CustomRegisterObject<T> : SinglePutMap<ResourceLocation, T>() {
     operator fun get(key: String) = this[HexEnergistics.modLoc(key)]
+    operator fun set(key: String, obj: T) {
+        this[HexEnergistics.modLoc(key)] = obj
+    }
 
     fun register(regFunc: (ResourceLocation, T) -> Any?) {
         for (pair in MAP.entries) regFunc(pair.key, pair.value)
