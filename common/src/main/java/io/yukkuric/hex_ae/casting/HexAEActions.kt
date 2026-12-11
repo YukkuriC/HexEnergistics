@@ -1,4 +1,4 @@
-package io.yukkuric.hex_ae.actions
+package io.yukkuric.hex_ae.casting
 
 import at.petrak.hexcasting.api.casting.ActionRegistryEntry
 import at.petrak.hexcasting.api.casting.castables.Action
@@ -7,7 +7,7 @@ import at.petrak.hexcasting.api.casting.math.HexPattern
 import io.yukkuric.hex_ae.HexEnergistics.modLoc
 import io.yukkuric.hex_ae.helpers.CustomRegisterObject
 
-object HexAEPatterns : CustomRegisterObject<ActionRegistryEntry>() {
+object HexAEActions : CustomRegisterObject<ActionRegistryEntry>() {
     init {
         // TODO patterns here
     }

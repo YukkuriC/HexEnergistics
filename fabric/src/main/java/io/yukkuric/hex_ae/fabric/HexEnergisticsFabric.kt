@@ -2,7 +2,7 @@ package io.yukkuric.hex_ae.fabric
 
 import at.petrak.hexcasting.common.lib.hex.HexActions
 import io.yukkuric.hex_ae.HexEnergistics
-import io.yukkuric.hex_ae.actions.HexAEPatterns
+import io.yukkuric.hex_ae.casting.HexAEActions
 import net.fabricmc.api.ModInitializer
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceLocation
@@ -13,7 +13,7 @@ class HexEnergisticsFabric : ModInitializer {
     }
 
     override fun onInitialize() {
-        bindReg(HexActions.REGISTRY, HexAEPatterns::register)
+        bindReg(HexActions.REGISTRY, HexAEActions::register)
         HexEnergistics.commonInit()
     }
 }
