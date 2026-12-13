@@ -24,6 +24,8 @@ private val KEY_IOTA_TYPE = "${HexEnergistics.modLoc("key")}"
 private val BKEY_IOTA_TYPE = "${HexEnergistics.modLoc("bkey")}"
 private val BPOS_IOTA_TYPE = "${HexEnergistics.modLoc("bpos")}"
 
+private const val ITEM_ID_PATTERN = "([a-z0-9_.\\-]+:)?[a-z0-9_./\\-]+"
+
 private val DIM_POS_REGEX = Regex("(.+?)-(-?\\d+)_(-?\\d+)_(-?\\d+)\$")
 
 private fun omitMc(str: String) = str.removePrefix("minecraft:")
@@ -55,7 +57,7 @@ object HexParseInterop {
         HexParseAPI.AddBackParser(BPos2Str)
     }
 
-    object Str2ItemKey : BaseConstParser.Prefix(KEY_ITEM_PREFIX) {
+    object Str2ItemKey : BaseConstParser.Regex("^$KEY_ITEM_PREFIX$ITEM_ID_PATTERN\$") {
         override fun parse(node: String): CompoundTag {
             val id = ResourceLocation.parse(node.substring(KEY_ITEM_PREFIX.length))
             return KeyIota(AEItemKey.of(BuiltInRegistries.ITEM.get(id)!!)).toNbt()
@@ -69,7 +71,9 @@ object HexParseInterop {
         }
     }
 
-    object Str2BKey : BaseConstParser.Prefix(BKEY_PREFIX) {
+    object Str2BKey : BaseConstParser.Regex(
+        "^$BKEY_PREFIX$ITEM_ID_PATTERN$BIND_SEP(.+?)-(-?\\d+)_(-?\\d+)_(-?\\d+)\$"
+    ) {
         override fun parse(node: String): CompoundTag {
             val (id, bound) = node.substring(BKEY_PREFIX.length).split(BIND_SEP)
             val (dim, pos) = parseDimPos(bound)
