@@ -10,7 +10,7 @@ import net.minecraft.world.item.DyeColor
 
 class MishapInvalidGrid(val iota: IHasDimPos, val reverseIdx: Int, val langKey: String = "invalid_grid") : Mishap() {
     override fun accentColor(env: CastingEnvironment, errorCtx: Context) = dyeColor(DyeColor.RED)
-    override fun errorMessage(env: CastingEnvironment, errorCtx: Context) = error(langKey, iota)
+    override fun errorMessage(env: CastingEnvironment, errorCtx: Context) = error(langKey, (iota as Iota).display())
     override fun execute(env: CastingEnvironment, errorCtx: Context, stack: TreeList<Iota>) =
         stack.updated(stack.size - 1 - reverseIdx, GarbageIota())
 

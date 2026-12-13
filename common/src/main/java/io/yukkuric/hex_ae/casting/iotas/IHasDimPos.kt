@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 
-interface IHasDimPos {
+sealed interface IHasDimPos {
     val dimension: ResourceKey<Level>
     val pos: BlockPos
     val dimPosHash get() = dimension.hashCode() xor pos.hashCode()

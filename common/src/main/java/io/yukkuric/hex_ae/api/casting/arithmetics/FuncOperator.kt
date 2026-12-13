@@ -16,7 +16,7 @@ abstract class FuncOperator(arity: Int, accepts: IotaMultiPredicate) :
     }
 
     class Two<T1 : Iota, T2 : Iota>(accepts: IotaMultiPredicate, val func: OperatorFunc2<T1, T2>) :
-        FuncOperator(1, accepts) {
+        FuncOperator(2, accepts) {
         override fun apply(iotas: Iterable<Iota>, env: CastingEnvironment): Iterable<Iota> {
             val it = iotas.iterator()
             return func(it.next() as T1, it.next() as T2, env)

@@ -24,7 +24,7 @@ sealed class ArithMap : Arithmetic {
         opMap[pattern] = op()
     }
 
-    fun add(pattern: HexPattern, action: Action) = add(pattern) { WrapOperator(action, 1, predicate) }
+    fun add(pattern: HexPattern, arity: Int, action: Action) = add(pattern) { WrapOperator(action, arity, predicate) }
 
     class One(val type: IotaType<*>) : ArithMap() {
         override val predicate = IotaMultiPredicate.all(IotaPredicate.ofType(type))

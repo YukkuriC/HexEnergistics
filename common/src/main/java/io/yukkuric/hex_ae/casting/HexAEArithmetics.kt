@@ -30,10 +30,10 @@ object HexAEArithmetics : MyReg<Arithmetic>({ HexArithmetics.REGISTRY }, { HexRe
     } as V
 
     fun addOpAction(type: IotaType<*>, pattern: HexPattern, action: Action) =
-        arithFor(type, ArithMap::One).add(pattern, action)
+        arithFor(type, ArithMap::One).add(pattern, 1, action)
 
     fun addOpAction(type1: IotaType<*>, type2: IotaType<*>, pattern: HexPattern, action: Action) =
-        arithFor(Pair(type1, type2), ArithMap::Two).add(pattern, action)
+        arithFor(Pair(type1, type2), ArithMap::Two).add(pattern, 2, action)
 
     fun <T : Iota> addOp(type: IotaType<T>, pattern: HexPattern, action: OperatorFunc1<T>) =
         arithFor(type, ArithMap::One).add(pattern, action)

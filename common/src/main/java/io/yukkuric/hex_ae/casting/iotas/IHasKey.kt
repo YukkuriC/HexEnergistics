@@ -3,7 +3,7 @@ package io.yukkuric.hex_ae.casting.iotas
 import appeng.api.stacks.*
 import net.minecraft.network.chat.Component
 
-interface IHasKey {
+sealed interface IHasKey {
     val key: AEKey
     val keyHash get() = key.hashCode()
     val keyDisplay get() = Component.empty().append("[").append(key.displayName).append("]")
