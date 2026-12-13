@@ -1,6 +1,7 @@
 package io.yukkuric.hex_ae.casting.iotas
 
 import appeng.api.networking.IGrid
+import io.yukkuric.hex_ae.api.casting.mishaps.MishapInvalidGrid
 import io.yukkuric.hex_ae.helpers.getGridAt
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -19,4 +20,7 @@ interface IHasDimPos {
         val targetLevel = level.server.getLevel(dimension) ?: return null
         return targetLevel.getGridAt(pos)
     }
+
+    fun getGridNonNull(level: ServerLevel, reverseIdx: Int) =
+        getGrid(level) ?: throw MishapInvalidGrid(this, reverseIdx)
 }

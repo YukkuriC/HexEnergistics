@@ -1,2 +1,10 @@
 {
+    "hexcasting.mishap.invalid_value.class.ae.key": "一个AE类型",
+    "hexcasting.mishap.invalid_value.class.ae.key.item": "一个AE物品类型",
+    "hexcasting.mishap.invalid_value.class.ae.key.fluid": "一个AE流体类型",
+    "hexcasting.mishap.invalid_value.class.ae.bound_pos": "一个世界内的绑定坐标",
+    "hexcasting.mishap.invalid_value.class.ae.bound_key": "一个绑定至世界坐标的AE索引",
+    "hexcasting.mishap.invalid_grid": "位于 %s 的网络无效。",
+    "hexcasting.mishap.grid_lack_power": "位于 %s 的网络所持能量不足以执行此操作。",
+    "foo": "bar"
 }
