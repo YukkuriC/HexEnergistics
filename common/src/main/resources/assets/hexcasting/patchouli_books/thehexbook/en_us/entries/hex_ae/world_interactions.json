@@ -1,0 +1,26 @@
+{
+  "name": "hex_ae.book.entry.world_interactions",
+  "category": "hexcasting:hex_ae/patterns",
+  "icon": "ae2:formation_plane",
+  "advancement": "hexcasting:enlightenment",
+  "read_by_default": true,
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hex_ae:me/in/item",
+      "anchor": "hex_ae:me/in/item",
+      "input": "bound pos, item entity[, number]",
+      "output": "bound key | null",
+      "text": "book.descrip.hex_ae:me/in/item"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hex_ae:me/out/item",
+      "anchor": "hex_ae:me/out/item",
+      "input": "bound key, vector[, number]",
+      "output": "entity | null",
+      "text": "book.descrip.hex_ae:me/out/item"
+    }
+  ]
+}

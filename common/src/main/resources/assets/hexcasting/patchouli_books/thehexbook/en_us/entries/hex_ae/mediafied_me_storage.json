@@ -1,0 +1,64 @@
+{
+  "name": "hex_ae.book.entry.mediafied_me_storage",
+  "category": "hexcasting:hex_ae/patterns",
+  "icon": "ae2:controller",
+  "advancement": "hexcasting:enlightenment",
+  "read_by_default": true,
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hex_ae:me/storage/bind",
+      "anchor": "hex_ae:me/storage/bind",
+      "input": "vec",
+      "output": "bound pos",
+      "text": "book.descrip.hex_ae:me/storage/bind"
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "header": "hex_ae.page.mediafied_me_storage.bind",
+      "anchor": "hex_ae:bind",
+      "input": "{key, bound pos}",
+      "output": "bound key",
+      "text": "book.descrip.hex_ae:bind",
+      "patterns": [
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "waaw"
+        }, {
+          "startdir": "SOUTH_WEST",
+          "signature": "edqde"
+        }, {
+          "startdir": "SOUTH_EAST",
+          "signature": "ddewedd"
+        }
+      ]
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "header": "hex_ae.page.mediafied_me_storage.split",
+      "anchor": "hex_ae:split",
+      "input": "bound key",
+      "output": "key, bound pos",
+      "text": "book.descrip.hex_ae:split",
+      "patterns": [
+        {
+          "startdir": "NORTH_WEST",
+          "signature": "qaeaq"
+        }, {
+          "startdir": "SOUTH_WEST",
+          "signature": "aaqwqaa"
+        }
+      ]
+    },
+    {
+      "type": "hexcasting:pattern",
+      "header": "hexcasting.action.hexcasting:abs",
+      "op_id": "hexcasting:abs",
+      "anchor": "hexcasting:abs",
+      "input": "bound key",
+      "output": "number",
+      "text": "book.descrip.hex_ae:abs"
+    }
+  ]
+}

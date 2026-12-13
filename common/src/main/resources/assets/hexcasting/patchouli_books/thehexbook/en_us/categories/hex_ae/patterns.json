@@ -1,0 +1,7 @@
+{
+  "name": "hex_ae.category.patterns",
+  "icon": "ae2:controller",
+  "description": "hex_ae.category.patterns.desc",
+  "parent": "hexcasting:patterns",
+  "sortnum": 1
+}
