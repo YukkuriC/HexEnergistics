@@ -1,9 +1,7 @@
 package io.yukkuric.hex_ae.forge
 
-import at.petrak.hexcasting.common.lib.HexRegistries
 import io.yukkuric.hex_ae.HexEnergistics
-import io.yukkuric.hex_ae.casting.HexAEActions
-import io.yukkuric.hex_ae.casting.HexAEIotas
+import io.yukkuric.hex_ae.casting.MyReg
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -30,8 +28,10 @@ class HexEnergisticsForge(modContainer: ModContainer) {
                 if (e.registryKey != key) return
                 regFunc { id, obj -> e.register(key, id) { obj } }
             }
-            bindReg(HexRegistries.ACTION, HexAEActions::register)
-            bindReg(HexRegistries.IOTA_TYPE, HexAEIotas::register)
+            for (sub in MyReg::class.sealedSubclasses) {
+                val obj = sub.objectInstance!! as MyReg<Any>
+                bindReg(obj.regKey(), obj::register)
+            }
         }
     }
 }

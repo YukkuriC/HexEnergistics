@@ -4,9 +4,10 @@ import at.petrak.hexcasting.api.casting.ActionRegistryEntry
 import at.petrak.hexcasting.api.casting.castables.Action
 import at.petrak.hexcasting.api.casting.math.HexDir
 import at.petrak.hexcasting.api.casting.math.HexPattern
-import io.yukkuric.hex_ae.helpers.CustomRegisterObject
+import at.petrak.hexcasting.common.lib.HexRegistries
+import at.petrak.hexcasting.common.lib.hex.HexActions
 
-object HexAEActions : CustomRegisterObject<ActionRegistryEntry>() {
+object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexRegistries.ACTION }) {
     init {
         // TODO patterns here
     }
