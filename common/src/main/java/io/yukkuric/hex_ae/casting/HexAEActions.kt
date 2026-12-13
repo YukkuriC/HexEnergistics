@@ -6,12 +6,12 @@ import at.petrak.hexcasting.api.casting.math.HexDir
 import at.petrak.hexcasting.api.casting.math.HexPattern
 import at.petrak.hexcasting.common.lib.HexRegistries
 import at.petrak.hexcasting.common.lib.hex.HexActions
-import io.yukkuric.hex_ae.casting.actions.item.OpExtractToDrop
-import io.yukkuric.hex_ae.casting.actions.item.OpInsertFromDrop
+import io.yukkuric.hex_ae.casting.actions.item.*
 
 object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexRegistries.ACTION }) {
     init {
         // item IO
+        wrap("me/storage/bind", "ewedewwqaqwwwedewwqwaqwwwaqwewqaqwwwedewwqaqwq", HexDir.EAST, OpBindStorage)
         wrap("me/in/item", "wwqaqwe", HexDir.SOUTH_WEST, OpInsertFromDrop)
         wrap("me/out/item", "wwedewq", HexDir.NORTH_WEST, OpExtractToDrop)
     }
