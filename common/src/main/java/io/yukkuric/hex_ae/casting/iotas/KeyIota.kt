@@ -6,6 +6,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import com.google.common.base.Supplier
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import net.minecraft.network.chat.Style
 import net.minecraft.network.codec.StreamCodec
 
 class KeyIota(override val key: AEKey) : Iota(TYPE), IHasKey {
@@ -14,6 +15,7 @@ class KeyIota(override val key: AEKey) : Iota(TYPE), IHasKey {
     override fun equals(other: Any?) = other is KeyIota && keyEquals(other)
     override fun toleratesOther(other: Iota?) = this == other
     override fun display() = keyDisplay
+        .withStyle(Style.EMPTY.withColor(TYPE.color()))
 
     object TYPE : IotaType<KeyIota>(), Supplier<IotaType<out Iota?>?> {
         override fun get() = this

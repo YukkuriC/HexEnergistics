@@ -8,6 +8,7 @@ import com.google.common.base.Supplier
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.Style
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
@@ -20,6 +21,7 @@ class BoundKeyIota(override val key: AEKey, override val dimension: ResourceKey<
     override fun equals(other: Any?) = other is BoundKeyIota && keyEquals(other) && dimPosEquals(other)
     override fun toleratesOther(other: Iota?) = this == other
     override fun display() = keyDisplay.append(dimPosDisplay)
+        .withStyle(Style.EMPTY.withColor(TYPE.color()))
 
     object TYPE : IotaType<BoundKeyIota>(), Supplier<IotaType<out Iota?>?> {
         override fun get() = this

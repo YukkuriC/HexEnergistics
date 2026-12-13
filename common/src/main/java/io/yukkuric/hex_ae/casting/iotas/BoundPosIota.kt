@@ -8,6 +8,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.chat.Style
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
@@ -20,6 +21,7 @@ class BoundPosIota(override val dimension: ResourceKey<Level>, override val pos:
     override fun equals(other: Any?) = other is BoundPosIota && dimPosEquals(other)
     override fun toleratesOther(other: Iota?) = this == other
     override fun display() = dimPosDisplay
+        .withStyle(Style.EMPTY.withColor(TYPE.color()))
 
     object TYPE : IotaType<BoundPosIota>(), Supplier<IotaType<out Iota?>?> {
         override fun get() = this
