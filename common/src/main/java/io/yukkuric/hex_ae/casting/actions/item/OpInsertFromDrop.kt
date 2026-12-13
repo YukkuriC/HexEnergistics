@@ -2,9 +2,8 @@ package io.yukkuric.hex_ae.casting.actions.item
 
 import appeng.api.stacks.AEItemKey
 import appeng.api.storage.StorageHelper
+import at.petrak.hexcasting.api.casting.*
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
-import at.petrak.hexcasting.api.casting.getItemEntity
-import at.petrak.hexcasting.api.casting.getPositiveInt
 import at.petrak.hexcasting.api.casting.iota.*
 import at.petrak.hexcasting.api.utils.TreeList
 import io.yukkuric.hex_ae.api.casting.actions.DynamicArgAction
@@ -36,6 +35,7 @@ object OpInsertFromDrop : DynamicArgAction() {
         if (insertCount > 0) {
             item.shrink(insertCount.toInt())
             entity.item = item
+            env.produceParticles(ParticleSpray.cloud(entity.eyePosition, 1.0), env.pigment)
             return listOf(BoundKeyIota(itemKey, bp.dimension, bp.pos))
         }
         return listOf(NullIota())

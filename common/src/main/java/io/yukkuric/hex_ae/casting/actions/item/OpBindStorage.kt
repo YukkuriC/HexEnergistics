@@ -1,5 +1,6 @@
 package io.yukkuric.hex_ae.casting.actions.item
 
+import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.getBlockPos
@@ -20,6 +21,7 @@ object OpBindStorage : ConstMediaAction {
         env.assertPosInRange(pos)
         val test = BoundPosIota(env.world.dimension(), pos)
         env.world.getGridAt(pos) ?: throw MishapInvalidGrid(test, 0)
+        env.produceParticles(ParticleSpray.cloud(pos.center, 2.0), env.pigment)
         return listOf(test)
     }
 }

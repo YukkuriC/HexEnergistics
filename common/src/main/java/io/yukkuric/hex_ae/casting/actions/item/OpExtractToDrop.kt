@@ -2,6 +2,7 @@ package io.yukkuric.hex_ae.casting.actions.item
 
 import appeng.api.stacks.AEItemKey
 import appeng.api.storage.StorageHelper
+import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.getPositiveInt
 import at.petrak.hexcasting.api.casting.getVec3
@@ -41,6 +42,7 @@ object OpExtractToDrop : DynamicArgAction() {
             val newStack = itemKey.toStack(extractCount.toInt())
             val entity = ItemEntity(env.world, pos.x, pos.y, pos.z, newStack)
             env.world.addFreshEntity(entity)
+            env.produceParticles(ParticleSpray.cloud(pos, 1.0), env.pigment)
             return listOf(EntityIota(entity))
         }
         return listOf(NullIota())
