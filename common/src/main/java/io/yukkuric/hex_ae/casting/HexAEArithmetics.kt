@@ -9,10 +9,16 @@ import at.petrak.hexcasting.common.lib.HexRegistries
 import at.petrak.hexcasting.common.lib.hex.HexArithmetics
 import io.yukkuric.hex_ae.api.casting.arithmetics.*
 import io.yukkuric.hex_ae.casting.arithmetics.KeyDataArith
+import net.minecraft.resources.ResourceLocation
 
 object HexAEArithmetics : MyReg<Arithmetic>({ HexArithmetics.REGISTRY }, { HexRegistries.ARITHMETIC }) {
-    init {
+    fun loadAll() {
         KeyDataArith.register(this)
+    }
+
+    override fun register(regFunc: (ResourceLocation, Arithmetic) -> Any?) {
+        loadAll()
+        super.register(regFunc)
     }
 
     private val arithMap = HashMap<Any?, ArithMap>()

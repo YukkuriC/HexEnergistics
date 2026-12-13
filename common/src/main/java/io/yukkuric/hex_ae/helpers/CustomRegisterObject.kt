@@ -9,7 +9,7 @@ open class CustomRegisterObject<T> : SinglePutMap<ResourceLocation, T>() {
         this[HexEnergistics.modLoc(key)] = obj
     }
 
-    fun register(regFunc: (ResourceLocation, T) -> Any?) {
+    open fun register(regFunc: (ResourceLocation, T) -> Any?) {
         for (pair in MAP.entries) regFunc(pair.key, pair.value)
     }
 }
