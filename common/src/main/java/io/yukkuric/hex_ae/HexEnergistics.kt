@@ -1,6 +1,8 @@
 package io.yukkuric.hex_ae
 
 import com.mojang.logging.LogUtils
+import io.yukkuric.hex_ae.interop.hexparse.HexParseInterop
+import io.yukkuric.yclib.YCLib
 import net.minecraft.resources.ResourceLocation
 import org.slf4j.Logger
 
@@ -14,5 +16,6 @@ object HexEnergistics {
 
     @JvmStatic
     fun commonInit() {
+        YCLib.tryLoadInterop("hexparse") { HexParseInterop.init() }
     }
 }
