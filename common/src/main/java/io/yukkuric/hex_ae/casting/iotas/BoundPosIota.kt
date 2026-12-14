@@ -5,6 +5,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import com.google.common.base.Supplier
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf

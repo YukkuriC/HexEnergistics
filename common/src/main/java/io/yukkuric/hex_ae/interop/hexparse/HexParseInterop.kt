@@ -2,6 +2,8 @@ package io.yukkuric.hex_ae.interop.hexparse
 
 import appeng.api.stacks.AEItemKey
 import io.yukkuric.hex_ae.HexEnergistics
+import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
+import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
 import io.yukkuric.hex_ae.casting.iotas.*
 import io.yukkuric.hexparse.api.HexParseAPI
 import io.yukkuric.hexparse.legacy.*
