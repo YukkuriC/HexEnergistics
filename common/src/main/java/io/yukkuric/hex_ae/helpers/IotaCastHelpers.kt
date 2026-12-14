@@ -5,8 +5,10 @@ import appeng.api.stacks.AEKey
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs
+import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
+import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
 import io.yukkuric.hex_ae.api.casting.mishaps.MishapInvalidGrid
-import io.yukkuric.hex_ae.casting.iotas.*
+import io.yukkuric.hex_ae.casting.iotas.BoundKeyIota
 import net.minecraft.server.level.ServerLevel
 
 fun List<Iota>.getKey(idx: Int, argc: Int = 0): AEKey {

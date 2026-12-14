@@ -7,6 +7,8 @@
     "hexcasting.mishap.invalid_value.class.vec_or_entity": "一个位置或实体",
     "hexcasting.mishap.invalid_grid": "位于 %s 的网络无效。",
     "hexcasting.mishap.grid_lack_power": "位于 %s 的网络所持能量不足以执行此操作。",
+    "hexcasting.mishap.grid_fail.extract": "位于 %s 的网络执行提取操作失败。",
+    "hexcasting.mishap.grid_fail.insert": "位于 %s 的网络执行插入操作失败。",
     "hexcasting.action.hex_ae:me/storage/bind": "绑定存储",
     "hexcasting.action.hex_ae:me/in/item": "存入物品",
     "hexcasting.action.hex_ae:me/out/item": "取出物品",

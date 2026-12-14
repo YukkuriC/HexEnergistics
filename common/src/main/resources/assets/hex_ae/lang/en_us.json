@@ -7,6 +7,8 @@
     "hexcasting.mishap.invalid_value.class.vec_or_entity": "a position or entity",
     "hexcasting.mishap.invalid_grid": "The network at %s is not valid.",
     "hexcasting.mishap.grid_lack_power": "The network at %s doesn't have enough power to execute this.",
+    "hexcasting.mishap.grid_fail.extract": "The network at %s failed to extract.",
+    "hexcasting.mishap.grid_fail.insert": "The network at %s failed to insert.",
     "hexcasting.action.hex_ae:me/storage/bind": "Storage Binding",
     "hexcasting.action.hex_ae:me/in/item": "Insert Item",
     "hexcasting.action.hex_ae:me/out/item": "Extract Item",

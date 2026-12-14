@@ -6,6 +6,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import com.google.common.base.Supplier
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
 import net.minecraft.network.chat.Style
 import net.minecraft.network.codec.StreamCodec
 
