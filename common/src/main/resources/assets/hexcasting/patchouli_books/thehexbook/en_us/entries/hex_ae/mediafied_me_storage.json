@@ -11,15 +11,15 @@
       "op_id": "hex_ae:me/storage/bind",
       "anchor": "hex_ae:me/storage/bind",
       "input": "vec",
-      "output": "bound pos",
+      "output": "bpos",
       "text": "book.descrip.hex_ae:me/storage/bind"
     },
     {
       "type": "hexcasting:manual_pattern",
       "header": "hex_ae.page.mediafied_me_storage.bind",
       "anchor": "hex_ae:bind",
-      "input": "{key, bound pos}",
-      "output": "bound key",
+      "input": "{key, bpos}",
+      "output": "bkey",
       "text": "book.descrip.hex_ae:bind",
       "patterns": [
         {
@@ -38,8 +38,8 @@
       "type": "hexcasting:manual_pattern",
       "header": "hex_ae.page.mediafied_me_storage.split",
       "anchor": "hex_ae:split",
-      "input": "bound key",
-      "output": "key, bound pos",
+      "input": "bkey",
+      "output": "key, bpos",
       "text": "book.descrip.hex_ae:split",
       "patterns": [
         {
@@ -56,8 +56,8 @@
       "header": "hexcasting.action.hexcasting:abs",
       "op_id": "hexcasting:abs",
       "anchor": "hexcasting:abs",
-      "input": "bound key",
-      "output": "number",
+      "input": "bkey",
+      "output": "int",
       "text": "book.descrip.hex_ae:abs"
     }
   ]

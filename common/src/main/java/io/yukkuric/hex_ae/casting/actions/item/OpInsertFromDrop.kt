@@ -1,15 +1,14 @@
 package io.yukkuric.hex_ae.casting.actions.item
 
 import appeng.api.stacks.AEItemKey
-import appeng.api.storage.StorageHelper
 import at.petrak.hexcasting.api.casting.*
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.*
 import at.petrak.hexcasting.api.utils.TreeList
 import io.yukkuric.hex_ae.api.casting.actions.DynamicArgAction
 import io.yukkuric.hex_ae.casting.iotas.BoundKeyIota
-import io.yukkuric.hex_ae.helpers.asAEActionSource
 import io.yukkuric.hex_ae.helpers.getBoundPos
+import io.yukkuric.hex_ae.helpers.insert
 
 // insert(bound pos, item entity[, maxCount=FULL_STACK]) = shrink entity, insert to network, return bound key ref
 object OpInsertFromDrop : DynamicArgAction() {
@@ -25,13 +24,7 @@ object OpInsertFromDrop : DynamicArgAction() {
         val maxCount = if (argc > 2) args.getPositiveInt(2, argc) else item.count
 
         val itemKey = AEItemKey.of(item) ?: return listOf(NullIota())
-        val insertCount = StorageHelper.poweredInsert(
-            grid.energyService,
-            grid.storageService.inventory,
-            itemKey,
-            maxCount.toLong(),
-            env.asAEActionSource
-        )
+        val insertCount = grid.insert(env, itemKey, maxCount)
         if (insertCount > 0) {
             item.shrink(insertCount.toInt())
             entity.item = item

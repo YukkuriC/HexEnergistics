@@ -1,4 +1,4 @@
-package io.yukkuric.hex_ae.casting.actions.item
+package io.yukkuric.hex_ae.casting.actions.storage
 
 import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction

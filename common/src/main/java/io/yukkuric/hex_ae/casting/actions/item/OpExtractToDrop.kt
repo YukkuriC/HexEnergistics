@@ -1,16 +1,13 @@
 package io.yukkuric.hex_ae.casting.actions.item
 
 import appeng.api.stacks.AEItemKey
-import appeng.api.storage.StorageHelper
-import at.petrak.hexcasting.api.casting.ParticleSpray
+import at.petrak.hexcasting.api.casting.*
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
-import at.petrak.hexcasting.api.casting.getPositiveInt
-import at.petrak.hexcasting.api.casting.getVec3
 import at.petrak.hexcasting.api.casting.iota.*
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.utils.TreeList
 import io.yukkuric.hex_ae.api.casting.actions.DynamicArgAction
-import io.yukkuric.hex_ae.helpers.asAEActionSource
+import io.yukkuric.hex_ae.helpers.extract
 import io.yukkuric.hex_ae.helpers.getBoundKey
 import net.minecraft.world.entity.item.ItemEntity
 import kotlin.math.min
@@ -31,13 +28,7 @@ object OpExtractToDrop : DynamicArgAction() {
         env.assertVecInRange(pos)
         val maxCount = min(if (argc > 2) args.getPositiveInt(2, argc) else Int.MAX_VALUE, item.defaultMaxStackSize)
 
-        val extractCount = StorageHelper.poweredExtraction(
-            grid.energyService,
-            grid.storageService.inventory,
-            itemKey,
-            maxCount.toLong(),
-            env.asAEActionSource
-        )
+        val extractCount = grid.extract(env, itemKey, maxCount)
         if (extractCount > 0) {
             val newStack = itemKey.toStack(extractCount.toInt())
             val entity = ItemEntity(env.world, pos.x, pos.y, pos.z, newStack)
