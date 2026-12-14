@@ -8,6 +8,14 @@
   "pages": [
     {
       "type": "hexcasting:pattern",
+      "op_id": "hex_ae:me/probe/item",
+      "anchor": "hex_ae:me/probe/item",
+      "input": "vec | entity",
+      "output": "key | null",
+      "text": "book.descrip.hex_ae:me/probe/item"
+    },
+    {
+      "type": "hexcasting:pattern",
       "op_id": "hex_ae:me/in/item",
       "anchor": "hex_ae:me/in/item",
       "input": "bpos, item[, int]",

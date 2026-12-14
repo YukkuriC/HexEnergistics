@@ -1,6 +1,7 @@
 **/libs/**/*.jar
 **/libsRaw/**/*.jar
 yclib
+TODO.md
 
 # hexdoc
 _site/

@@ -11,8 +11,10 @@ import io.yukkuric.hex_ae.casting.actions.storage.OpBindStorage
 
 object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexRegistries.ACTION }) {
     init {
-        // item IO
+        // basics
         wrap("me/storage/bind", "ewedewwqaqwwwedewwqwaqwwwaqwewqaqwwwedewwqaqwq", HexDir.EAST, OpBindStorage)
+        // item
+        wrap("me/probe/item", "wqaqd", HexDir.SOUTH_WEST, OpProbeAsItem)
         wrap("me/in/item", "wwqaqwe", HexDir.SOUTH_WEST, OpInsertFromDrop)
         wrap("me/out/item", "wwedewq", HexDir.NORTH_WEST, OpExtractToDrop)
     }
