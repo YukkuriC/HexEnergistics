@@ -1,9 +1,9 @@
 package io.yukkuric.hex_ae.api.casting.iotas
 
 import appeng.api.networking.IGrid
-import io.yukkuric.hex_ae.api.casting.mishaps.MishapInvalidGrid
 import io.yukkuric.hex_ae.casting.iotas.BoundPosIota
 import io.yukkuric.hex_ae.helpers.getGridAt
+import io.yukkuric.hex_ae.helpers.errorGridInvalid
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
@@ -24,5 +24,5 @@ interface IHasDimPos {
     }
 
     fun getGridNonNull(level: ServerLevel, reverseIdx: Int) =
-        getGrid(level) ?: throw MishapInvalidGrid(this, reverseIdx)
+        getGrid(level) ?: this.errorGridInvalid(reverseIdx)
 }

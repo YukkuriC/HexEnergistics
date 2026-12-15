@@ -1,14 +1,12 @@
-package io.yukkuric.hex_ae.casting.actions.item
+package io.yukkuric.hex_ae.casting.actions.world
 
 import appeng.api.stacks.AEItemKey
 import at.petrak.hexcasting.api.casting.*
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.*
-import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.utils.TreeList
 import io.yukkuric.hex_ae.api.casting.actions.DynamicArgAction
-import io.yukkuric.hex_ae.helpers.extract
-import io.yukkuric.hex_ae.helpers.getBoundKey
+import io.yukkuric.hex_ae.helpers.*
 import net.minecraft.world.entity.item.ItemEntity
 import kotlin.math.min
 
@@ -21,7 +19,7 @@ object OpExtractToDrop : DynamicArgAction() {
         val level = env.world
         val bkey = args.getBoundKey(0, argc)
         val itemKey = bkey.key
-        if (itemKey !is AEItemKey) throw MishapInvalidIota.ofType(bkey, argc - 1, "ae.key.item")
+        if (itemKey !is AEItemKey) bkey.errorInvalidType("item", argc - 1)
         val item = itemKey.item
         val grid = bkey.getGridNonNull(level, argc - 1)
         val pos = args.getVec3(1, argc)

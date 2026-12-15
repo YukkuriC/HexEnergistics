@@ -18,7 +18,7 @@ fun ServerLevel.getGridAt(pos: BlockPos): IGrid? {
 
 val CastingEnvironment.asAEActionSource get() = caster?.let { IActionSource.ofPlayer(it) } ?: IActionSource.empty()
 
-fun IGrid.extract(env: CastingEnvironment, key: AEKey, amount: Number, mode: Actionable = Actionable.MODULATE) =
+fun IGrid.extract(env: CastingEnvironment, key: AEKey, amount: Number, mode: Actionable = false.asAEAction) =
     StorageHelper.poweredExtraction(
         energyService,
         storageService.inventory,
@@ -28,7 +28,7 @@ fun IGrid.extract(env: CastingEnvironment, key: AEKey, amount: Number, mode: Act
         mode,
     )
 
-fun IGrid.insert(env: CastingEnvironment, key: AEKey, amount: Number, mode: Actionable = Actionable.MODULATE) =
+fun IGrid.insert(env: CastingEnvironment, key: AEKey, amount: Number, mode: Actionable = false.asAEAction) =
     StorageHelper.poweredInsert(
         energyService,
         storageService.inventory,
@@ -37,3 +37,5 @@ fun IGrid.insert(env: CastingEnvironment, key: AEKey, amount: Number, mode: Acti
         env.asAEActionSource,
         mode,
     )
+
+val Boolean.asAEAction get() = Actionable.ofSimulate(this)
