@@ -1,6 +1,6 @@
 package io.yukkuric.hex_ae.interop.hexparse
 
-import appeng.api.stacks.AEItemKey
+import appeng.api.stacks.*
 import io.yukkuric.hex_ae.HexEnergistics
 import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
 import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
@@ -17,18 +17,29 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.Level
 
-private const val KEY_ITEM_PREFIX = "aekey/item::"
-private const val BKEY_PREFIX = "bkey/item::"
+private const val AEKEY_PREFIX = "aekey/"
+private const val BKEY_PREFIX = "bkey/"
 private const val BPOS_PREFIX = "bpos::"
 private const val BIND_SEP = "::"
+
+private val KEY_FACTORIES = mapOf<String, (ResourceLocation) -> AEKey>(
+    "item" to { AEItemKey.of(BuiltInRegistries.ITEM.get(it)!!) },
+    "fluid" to { AEFluidKey.of(BuiltInRegistries.FLUID.get(it)!!) },
+)
 
 private val KEY_IOTA_TYPE = "${HexEnergistics.modLoc("key")}"
 private val BKEY_IOTA_TYPE = "${HexEnergistics.modLoc("bkey")}"
 private val BPOS_IOTA_TYPE = "${HexEnergistics.modLoc("bpos")}"
 
-private const val ITEM_ID_PATTERN = "([a-z0-9_.\\-]+:)?[a-z0-9_./\\-]+"
-
 private val DIM_POS_REGEX = Regex("(.+?)-(-?\\d+)_(-?\\d+)_(-?\\d+)\$")
+
+private fun keyFactory(type: String) = KEY_FACTORIES[type]!!
+
+private fun toTypeStr(key: AEKey): Pair<String, ResourceLocation>? = when (key) {
+    is AEItemKey -> "item" to key.id
+    is AEFluidKey -> "fluid" to key.id
+    else -> null
+}
 
 private fun omitMc(str: String) = str.removePrefix("minecraft:")
 
@@ -41,28 +52,31 @@ private fun parseDimPos(str: String): Pair<ResourceKey<Level>, BlockPos> {
     )
 }
 
-private fun dimPosCode(iota: IHasDimPos) =
+private fun dimPosStr(iota: IHasDimPos) =
     "${omitMc("${iota.dimension.location()}")}-${iota.pos.x}_${iota.pos.y}_${iota.pos.z}"
 
-private fun itemKeyOf(node: CompoundTag): AEItemKey? {
+private fun keyStr(node: CompoundTag): String? {
     val iotaType = node.getString(KEY_TYPE)
     if (iotaType != KEY_IOTA_TYPE && iotaType != BKEY_IOTA_TYPE) return null
-    return (node.toIota() as IHasKey).key as? AEItemKey
+    val iota = node.toIota() as IHasKey
+    val (type, id) = toTypeStr(iota.key) ?: return null
+    val str = "$type$BIND_SEP${omitMc("$id")}"
+    return if (iota is BoundKeyIota) "bkey/$str$BIND_SEP${dimPosStr(iota)}" else "aekey/$str"
 }
 
 object HexParseInterop {
     fun init() {
-        HexParseAPI.AddForthParser(Str2ItemKey)
+        HexParseAPI.AddForthParser(Str2AEKey)
         HexParseAPI.AddForthParser(Str2BPos)
         HexParseAPI.AddForthParser(Str2BKey)
         HexParseAPI.AddBackParser(AEKey2Str)
         HexParseAPI.AddBackParser(BPos2Str)
     }
 
-    object Str2ItemKey : BaseConstParser.Regex("^$KEY_ITEM_PREFIX$ITEM_ID_PATTERN\$") {
+    object Str2AEKey : BaseConstParser.Prefix(AEKEY_PREFIX) {
         override fun parse(node: String): CompoundTag {
-            val id = ResourceLocation.parse(node.substring(KEY_ITEM_PREFIX.length))
-            return KeyIota(AEItemKey.of(BuiltInRegistries.ITEM.get(id)!!)).toNbt()
+            val (type, id) = node.substring(AEKEY_PREFIX.length).split(BIND_SEP)
+            return KeyIota(keyFactory(type)(ResourceLocation.parse(id))).toNbt()
         }
     }
 
@@ -73,33 +87,34 @@ object HexParseInterop {
         }
     }
 
-    object Str2BKey : BaseConstParser.Regex(
-        "^$BKEY_PREFIX$ITEM_ID_PATTERN$BIND_SEP(.+?)-(-?\\d+)_(-?\\d+)_(-?\\d+)\$"
-    ) {
+    object Str2BKey : BaseConstParser.Prefix(BKEY_PREFIX) {
         override fun parse(node: String): CompoundTag {
-            val (id, bound) = node.substring(BKEY_PREFIX.length).split(BIND_SEP)
+            val (type, id, bound) = node.substring(BKEY_PREFIX.length).split(BIND_SEP)
             val (dim, pos) = parseDimPos(bound)
-            return BoundKeyIota(
-                AEItemKey.of(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))!!),
-                dim,
-                pos
-            ).toNbt()
+            return BoundKeyIota(keyFactory(type)(ResourceLocation.parse(id)), dim, pos).toNbt()
         }
     }
 
     object AEKey2Str : INbt2Str {
-        override fun match(node: CompoundTag) = itemKeyOf(node) != null
+        private lateinit var cached: String
 
-        override fun parse(node: CompoundTag): String {
-            val iota = node.toIota() as IHasKey
-            val code = "item::${omitMc("${iota.key.id}")}"
-            return if (iota is BoundKeyIota) "bkey/$code$BIND_SEP${dimPosCode(iota)}" else "aekey/$code"
+        override fun match(node: CompoundTag): Boolean {
+            cached = keyStr(node) ?: return false
+            return true
         }
+
+        override fun parse(node: CompoundTag) = cached
     }
 
     object BPos2Str : INbt2Str {
-        override fun match(node: CompoundTag) = node.getString(KEY_TYPE) == BPOS_IOTA_TYPE
+        private lateinit var cached: String
 
-        override fun parse(node: CompoundTag): String = "$BPOS_PREFIX${dimPosCode(node.toIota() as BoundPosIota)}"
+        override fun match(node: CompoundTag): Boolean {
+            if (node.getString(KEY_TYPE) != BPOS_IOTA_TYPE) return false
+            cached = "$BPOS_PREFIX${dimPosStr(node.toIota() as BoundPosIota)}"
+            return true
+        }
+
+        override fun parse(node: CompoundTag) = cached
     }
 }
