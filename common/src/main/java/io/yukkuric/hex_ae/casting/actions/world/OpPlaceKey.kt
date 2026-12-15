@@ -1,5 +1,7 @@
 package io.yukkuric.hex_ae.casting.actions.world
 
+import appeng.api.stacks.AEFluidKey
+import appeng.api.stacks.AEItemKey
 import appeng.parts.automation.StackWorldBehaviors
 import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
@@ -11,6 +13,8 @@ import io.yukkuric.hex_ae.api.fake.MovableBlockEntity
 import io.yukkuric.hex_ae.helpers.*
 import io.yukkuric.hex_ae.legacy.caster
 import net.minecraft.core.Direction
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.level.material.FlowingFluid
 
 // place(key, pos)
 object OpPlaceKey : ConstMediaAction {
@@ -39,7 +43,14 @@ object OpPlaceKey : ConstMediaAction {
 
         // check placeable & amount
         val consumeTarget = placer.placeInWorld(key, Long.MAX_VALUE, true.asAEAction, false)
-        if (consumeTarget <= 0) bKeyIota.errorInvalidType("placeable", 1)
+        if (consumeTarget <= 0) {
+            if (
+                (key is AEItemKey && key.item is BlockItem)
+                || (key is AEFluidKey && key.fluid is FlowingFluid)
+            )
+                bKeyIota.errorGridFailed("place", 1, pos)
+            else bKeyIota.errorInvalidType("placeable", 1)
+        }
         val realAmount = grid.extract(env, key, consumeTarget, true.asAEAction)
         if (realAmount < consumeTarget) throw MishapNeedMore(bKeyIota, realAmount, consumeTarget)
 
