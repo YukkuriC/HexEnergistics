@@ -1,4 +1,4 @@
-package io.yukkuric.hex_ae.casting.actions.item
+package io.yukkuric.hex_ae.casting.actions.world
 
 import appeng.api.stacks.AEItemKey
 import at.petrak.hexcasting.api.casting.*

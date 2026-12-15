@@ -6,7 +6,8 @@ import at.petrak.hexcasting.api.casting.math.HexDir
 import at.petrak.hexcasting.api.casting.math.HexPattern
 import at.petrak.hexcasting.common.lib.HexRegistries
 import at.petrak.hexcasting.common.lib.hex.HexActions
-import io.yukkuric.hex_ae.casting.actions.item.*
+import io.yukkuric.hex_ae.casting.actions.info.OpProbeAsItem
+import io.yukkuric.hex_ae.casting.actions.world.*
 import io.yukkuric.hex_ae.casting.actions.storage.OpBindStorage
 
 object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexRegistries.ACTION }) {
@@ -17,6 +18,7 @@ object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexR
         wrap("me/probe/item", "wqaqd", HexDir.SOUTH_WEST, OpProbeAsItem)
         wrap("me/in/item", "wwqaqwe", HexDir.SOUTH_WEST, OpInsertFromDrop)
         wrap("me/out/item", "wwedewq", HexDir.NORTH_WEST, OpExtractToDrop)
+        wrap("me/out/block", "wwqaqqqqqwq", HexDir.NORTH_WEST, OpPlaceKey)
     }
 
     private fun wrap(name: String, signature: String, dir: HexDir, action: Action?): ActionRegistryEntry {
