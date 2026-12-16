@@ -23,6 +23,7 @@
     // action
     "hexcasting.action.hex_ae:me/storage/bind": "绑定ME存储",
     "hexcasting.action.hex_ae:me/in/item": "ME存入",
+    "hexcasting.action.hex_ae:me/in/item.alt": "ME存入（差分）",
     "hexcasting.action.hex_ae:me/out/item": "ME取出物品",
     "hexcasting.action.hex_ae:me/out/block": "ME放置",
     "hexcasting.action.hex_ae:me/probe/item": "ME探测物品",
