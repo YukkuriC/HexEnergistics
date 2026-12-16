@@ -26,6 +26,7 @@
     "book.descrip.hex_ae:me/out/item.2",
     {
       "type": "hexcasting:pattern",
+      "header": "hexcasting.action.hex_ae:me/in/item.alt",
       "op_id": "hex_ae:me/in/item",
       "anchor": "hex_ae:me/in/item.alt",
       "input": "bpos, vec",

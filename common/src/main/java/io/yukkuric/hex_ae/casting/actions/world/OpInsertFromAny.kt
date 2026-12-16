@@ -19,7 +19,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments
 
 // insert(bound pos, item entity[, maxCount=FULL_STACK]) = shrink entity, insert to network, return bound key ref
 // insert(bound pos, pos) = break block, insert to network, return list of inserted keys
-object OpInsertFromDrop : DynamicArgAction() {
+object OpInsertFromAny : DynamicArgAction() {
     val placerAnchor by lazy { MovableBlockEntity() }
     override fun execute(
         args: List<Iota>,

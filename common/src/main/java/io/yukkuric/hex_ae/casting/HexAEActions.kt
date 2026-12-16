@@ -19,7 +19,7 @@ object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexR
         wrap("me/probe/item", "wqaqd", HexDir.SOUTH_WEST, OpProbeAsItem)
         wrap("me/probe/fluid", "wqaqdq", HexDir.SOUTH_WEST, OpProbeAsFluid)
         // world interaction
-        wrap("me/in/item", "wwqaqwe", HexDir.SOUTH_WEST, OpInsertFromDrop)
+        wrap("me/in/item", "wwqaqwe", HexDir.SOUTH_WEST, OpInsertFromAny)
         wrap("me/out/item", "wwedewq", HexDir.NORTH_WEST, OpExtractToDrop)
         wrap("me/out/block", "wwqaqqqqqwq", HexDir.NORTH_WEST, OpPlaceKey)
     }
