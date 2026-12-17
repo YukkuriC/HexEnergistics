@@ -10,6 +10,7 @@ import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
 import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceKey
@@ -22,7 +23,8 @@ class BoundKeyIota(override val key: AEKey, override val dimension: ResourceKey<
     override fun hashCode() = keyHash xor dimPosHash
     override fun equals(other: Any?) = other is BoundKeyIota && keyEquals(other) && dimPosEquals(other)
     override fun toleratesOther(other: Iota?) = this == other
-    override fun display() = keyDisplay.append(dimPosDisplay)
+    override fun display() = Component.empty()
+        .append(keyDisplay).append(dimPosDisplay)
         .withStyle(Style.EMPTY.withColor(TYPE.color()))
 
     object TYPE : IotaType<BoundKeyIota>(), Supplier<IotaType<out Iota?>?> {

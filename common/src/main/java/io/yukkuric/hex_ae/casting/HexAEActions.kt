@@ -8,8 +8,8 @@ import at.petrak.hexcasting.common.lib.HexRegistries
 import at.petrak.hexcasting.common.lib.hex.HexActions
 import io.yukkuric.hex_ae.casting.actions.info.OpProbeAsFluid
 import io.yukkuric.hex_ae.casting.actions.info.OpProbeAsItem
-import io.yukkuric.hex_ae.casting.actions.world.*
 import io.yukkuric.hex_ae.casting.actions.storage.OpBindStorage
+import io.yukkuric.hex_ae.casting.actions.world.*
 
 object HexAEActions : MyReg<ActionRegistryEntry>({ HexActions.REGISTRY }, { HexRegistries.ACTION }) {
     init {
