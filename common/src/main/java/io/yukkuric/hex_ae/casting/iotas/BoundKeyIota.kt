@@ -6,6 +6,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import com.google.common.base.Supplier
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
 import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
 import net.minecraft.core.BlockPos
@@ -29,7 +30,7 @@ class BoundKeyIota(override val key: AEKey, override val dimension: ResourceKey<
 
     object TYPE : IotaType<BoundKeyIota>(), Supplier<IotaType<out Iota?>?> {
         override fun get() = this
-        override fun color() = 0xff33aaff.toInt()
+        override fun color() = CFG.ColorBoundKeyIota.toInt()
         override fun codec() = _mapCodec
         override fun streamCodec() = _streamCodec
 

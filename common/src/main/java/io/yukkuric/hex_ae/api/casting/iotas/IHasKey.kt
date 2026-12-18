@@ -1,6 +1,7 @@
 package io.yukkuric.hex_ae.api.casting.iotas
 
 import appeng.api.stacks.*
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.casting.iotas.KeyIota
 import io.yukkuric.hex_ae.helpers.hoverShowItem
 import net.minecraft.network.chat.Component
@@ -14,7 +15,7 @@ interface IHasKey {
     val keyDisplay: MutableComponent
         get() {
             val base = Component.empty().append("[").append(key.displayName).append("]")
-            when (val k = key) {
+            if (CFG.KeyIotaDisplayHoverItem) when (val k = key) {
                 is AEItemKey -> base.hoverShowItem(k.toStack())
                 is AEFluidKey -> {
                     val bucket = k.fluid.bucket
