@@ -18,5 +18,5 @@ fun IHasKey.errorInvalidType(type: String, reverseIdx: Int): Nothing =
 
 fun CastingEnvironment.tryCost(cost: Long) {
     val extracted = extractMedia(cost, false)
-    if (extracted < cost) throw MishapNotEnoughMedia(cost)
+    if (extracted > 0) throw MishapNotEnoughMedia(cost)
 }
