@@ -1,6 +1,7 @@
 package io.yukkuric.hex_ae.forge
 
 import io.yukkuric.hex_ae.HexEnergistics
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.casting.MyReg
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
@@ -8,6 +9,8 @@ import net.minecraft.resources.ResourceLocation
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.ModContainer
 import net.neoforged.fml.common.Mod
+import net.neoforged.fml.config.ModConfig
+import net.neoforged.neoforge.common.ModConfigSpec
 import net.neoforged.neoforge.registries.RegisterEvent
 
 @Mod(HexEnergistics.MOD_ID)
@@ -15,6 +18,13 @@ class HexEnergisticsForge(modContainer: ModContainer) {
     init {
         val modBus = modContainer.eventBus!!
         modBus.register(ModBus)
+
+        // config init
+        HexEnergistics.bindConfig(ModConfigSpec.Builder().let {
+            CFG = HexAEConfigForge(it)
+            modContainer.registerConfig(ModConfig.Type.COMMON, it.build())
+            CFG
+        })
 
         HexEnergistics.commonInit()
     }
