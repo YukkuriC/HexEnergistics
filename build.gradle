@@ -124,4 +124,12 @@ subprojects {
             // retrieving dependencies.
         }
     }
+
+    sourceSets {
+        main {
+            java {
+                srcDir 'src/generated/java'
+            }
+        }
+    }
 }
