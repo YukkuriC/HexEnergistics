@@ -5,6 +5,7 @@ import at.petrak.hexcasting.api.casting.*
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.*
 import at.petrak.hexcasting.api.utils.TreeList
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.api.casting.actions.DynamicArgAction
 import io.yukkuric.hex_ae.helpers.*
 import net.minecraft.world.entity.item.ItemEntity
@@ -26,6 +27,7 @@ object OpExtractToDrop : DynamicArgAction() {
         env.assertVecInRange(pos)
         val maxCount = min(if (argc > 2) args.getPositiveInt(2, argc) else Int.MAX_VALUE, item.defaultMaxStackSize)
 
+        env.tryCost(CFG.MediaCost_ExtractItem)
         val extractCount = grid.extract(env, itemKey, maxCount)
         if (extractCount > 0) {
             val newStack = itemKey.toStack(extractCount.toInt())

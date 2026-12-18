@@ -8,6 +8,7 @@ import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.getBlockPos
 import at.petrak.hexcasting.api.casting.iota.Iota
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.api.casting.mishaps.MishapNeedMore
 import io.yukkuric.hex_ae.api.fake.MovableBlockEntity
 import io.yukkuric.hex_ae.helpers.*
@@ -55,6 +56,7 @@ object OpPlaceKey : ConstMediaAction {
         if (realAmount < consumeTarget) throw MishapNeedMore(bKeyIota, realAmount, consumeTarget)
 
         // place for real
+        env.tryCost(CFG.MediaCost_Placement)
         val realPlaceAmount = placer.placeInWorld(key, Long.MAX_VALUE, false.asAEAction, false)
         if (realPlaceAmount <= 0) bKeyIota.errorGridFailed("place", 1, pos)
         grid.extract(env, key, consumeTarget, false.asAEAction)

@@ -9,6 +9,7 @@ import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.*
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.utils.TreeList
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.api.casting.actions.DynamicArgAction
 import io.yukkuric.hex_ae.api.fake.MovableBlockEntity
 import io.yukkuric.hex_ae.casting.iotas.BoundKeyIota
@@ -36,6 +37,7 @@ object OpInsertFromAny : DynamicArgAction() {
                 val maxCount = if (argc > 2) args.getPositiveInt(2, argc) else item.count
 
                 val itemKey = AEItemKey.of(item) ?: return listOf(NullIota())
+                env.tryCost(CFG.MediaCost_Insert_Item)
                 val insertCount = grid.insert(env, itemKey, maxCount)
                 if (insertCount > 0) {
                     item.shrink(insertCount.toInt())
@@ -48,6 +50,7 @@ object OpInsertFromAny : DynamicArgAction() {
             is Vec3Iota -> {
                 val pos = args.getBlockPos(1, argc)
                 env.assertPosInRange(pos)
+                env.tryCost(CFG.MediaCost_Insert_Block)
                 val breakers = StackWorldBehaviors.createPickupStrategies(
                     level, pos, Direction.UP, placerAnchor.moveTo(pos),
                     ItemEnchantments.EMPTY, // TODO swap to stronger enchantments

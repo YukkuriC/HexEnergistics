@@ -5,6 +5,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import com.google.common.base.Supplier
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import io.yukkuric.hex_ae.HexEnergistics.CFG
 import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
@@ -26,7 +27,7 @@ class BoundPosIota(override val dimension: ResourceKey<Level>, override val pos:
 
     object TYPE : IotaType<BoundPosIota>(), Supplier<IotaType<out Iota?>?> {
         override fun get() = this
-        override fun color() = 0xff22ffee.toInt()
+        override fun color() = CFG.ColorBoundPosIota.toInt()
         override fun codec() = _mapCodec
         override fun streamCodec() = _streamCodec
 
