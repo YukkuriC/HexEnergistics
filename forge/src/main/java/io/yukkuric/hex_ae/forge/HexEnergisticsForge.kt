@@ -2,7 +2,9 @@ package io.yukkuric.hex_ae.forge
 
 import io.yukkuric.hex_ae.HexEnergistics
 import io.yukkuric.hex_ae.HexEnergistics.CFG
+import io.yukkuric.hex_ae.helpers.subObjects
 import io.yukkuric.hex_ae.registry.MyReg
+import io.yukkuric.hex_ae.registry.MyRegAlt
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -32,16 +34,19 @@ class HexEnergisticsForge(modContainer: ModContainer) {
     object ModBus {
         @SubscribeEvent
         fun OnRegisterAll(e: RegisterEvent) {
+            val stageKey = e.registryKey
+
             fun <T : Any> bindReg(
                 key: ResourceKey<Registry<T>>, regFunc: ((ResourceLocation, T) -> Any?) -> Any?
             ) {
-                if (e.registryKey != key) return
+                if (stageKey != key) return
                 regFunc { id, obj -> e.register(key, id) { obj } }
             }
-            for (sub in MyReg::class.sealedSubclasses) {
-                val obj = sub.objectInstance!! as MyReg<Any>
+            for (sub in MyReg::class.subObjects()) {
+                val obj = sub as MyReg<Any>
                 bindReg(obj.regKey, obj::register)
             }
+            for (obj in MyRegAlt::class.subObjects()) obj.registerSelf(stageKey)
         }
     }
 }
