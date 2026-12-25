@@ -1,4 +1,7 @@
 {
+    // ae
+    "gui.ae2.hex_ae:media": "Media",
+    "gui.ae2.hex_ae:media.unit": "Dust",
     // iota
     "iota.hex_ae:key": "AE type",
     "iota.hex_ae:key.desc": "an AE type",

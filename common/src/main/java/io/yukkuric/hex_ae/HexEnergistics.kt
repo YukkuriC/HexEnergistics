@@ -1,6 +1,8 @@
 package io.yukkuric.hex_ae
 
 import com.mojang.logging.LogUtils
+import io.yukkuric.hex_ae.ae.behaviors.MediaIOStrategy
+import io.yukkuric.hex_ae.api.HexAEXPlat
 import io.yukkuric.hex_ae.config.HexAEConfigDef
 import io.yukkuric.hex_ae.interop.hexparse.HexParseInterop
 import io.yukkuric.yclib.YCLib
@@ -17,6 +19,7 @@ object HexEnergistics {
 
     @JvmStatic
     fun commonInit() {
+        MediaIOStrategy.registerSelf()
         YCLib.tryLoadInterop("hexparse") { HexParseInterop.init() }
     }
 
@@ -24,5 +27,11 @@ object HexEnergistics {
     lateinit var CFG: HexAEConfigDef
     fun bindConfig(cfg: HexAEConfigDef) {
         CFG = cfg
+    }
+
+    // xplat methods
+    lateinit var XPlat: HexAEXPlat
+    fun bindXPlatImpl(impl: HexAEXPlat) {
+        XPlat = impl
     }
 }

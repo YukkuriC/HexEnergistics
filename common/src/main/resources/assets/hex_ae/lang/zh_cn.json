@@ -1,4 +1,7 @@
 {
+    // ae
+    "gui.ae2.hex_ae:media": "媒质",
+    "gui.ae2.hex_ae:media.unit": "粉",
     // iota
     "iota.hex_ae:key": "AE类型",
     "iota.hex_ae:key.desc": "一个AE类型",
