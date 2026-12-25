@@ -31,7 +31,7 @@ object OpPlaceKey : ConstMediaAction {
         val pos = args.getBlockPos(1, argc)
         env.assertPosInRangeForEditing(pos)
         val key = bKeyIota.key
-        val grid = bKeyIota.getGridNonNull(world, 1)
+        val grid = bKeyIota.getGridNonNull(world)
 
         // build placer
         val placer = StackWorldBehaviors.createPlacementStrategies(
@@ -49,7 +49,7 @@ object OpPlaceKey : ConstMediaAction {
                 (key is AEItemKey && key.item is BlockItem)
                 || (key is AEFluidKey && key.fluid is FlowingFluid)
             )
-                bKeyIota.errorGridFailed("place", 1, pos)
+                bKeyIota.errorGridFailed("place", pos)
             else bKeyIota.errorInvalidType("placeable", 1)
         }
         val realAmount = grid.extract(env, key, consumeTarget, true.asAEAction)
@@ -58,7 +58,7 @@ object OpPlaceKey : ConstMediaAction {
         // place for real
         env.tryCost(CFG.MediaCost_Placement)
         val realPlaceAmount = placer.placeInWorld(key, Long.MAX_VALUE, false.asAEAction, false)
-        if (realPlaceAmount <= 0) bKeyIota.errorGridFailed("place", 1, pos)
+        if (realPlaceAmount <= 0) bKeyIota.errorGridFailed("place", pos)
         grid.extract(env, key, consumeTarget, false.asAEAction)
 
         env.produceParticles(ParticleSpray.cloud(pos.center, 1.0), env.pigment)

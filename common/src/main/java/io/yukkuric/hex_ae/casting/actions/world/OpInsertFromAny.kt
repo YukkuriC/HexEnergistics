@@ -28,7 +28,7 @@ object OpInsertFromAny : DynamicArgAction() {
     ): List<Iota> {
         val level = env.world
         val bp = args.getBoundPos(0, argc)
-        val grid = bp.getGridNonNull(level, argc - 1)
+        val grid = bp.getGridNonNull(level)
         return when (val input = args[1]) {
             is EntityIota -> {
                 val entity = args.getItemEntity(level, 1, argc)
@@ -69,7 +69,7 @@ object OpInsertFromAny : DynamicArgAction() {
                     val stage = b.tryPickup(grid.energyService, sink)
                     if (stage == PickupStrategy.Result.PICKED_UP) hasSuccess = true
                 }
-                if (!hasSuccess) bp.errorGridFailed("break", argc - 1, pos)
+                if (!hasSuccess) bp.errorGridFailed("break", pos)
                 env.produceParticles(ParticleSpray.cloud(pos.center, 1.0), env.pigment)
                 listOf(ListIota(TreeList.from(types)))
             }

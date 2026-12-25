@@ -47,10 +47,6 @@ class BoundKeyIota(override val key: AEKey, override val dimension: ResourceKey<
                 BlockPos.CODEC.fieldOf("pos").forGetter(BoundKeyIota::pos),
             ).apply(it, ::BoundKeyIota)
         }
-
-        override fun validate(iota: BoundKeyIota, level: ServerLevel): Boolean {
-            return iota.getGrid(level) != null
-        }
     }
 
     fun getCount(level: ServerLevel): Long {

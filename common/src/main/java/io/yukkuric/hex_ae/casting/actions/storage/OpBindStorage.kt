@@ -20,7 +20,7 @@ object OpBindStorage : ConstMediaAction {
         val pos = args.getBlockPos(0)
         env.assertPosInRange(pos)
         val test = BoundPosIota(env.world.dimension(), pos)
-        test.getGridNonNull(env.world, 0)
+        test.getGridNonNull(env.world)
         env.tryCost(CFG.MediaCost_StorageBind)
         env.produceParticles(ParticleSpray.cloud(pos.center, 2.0), env.pigment)
         return listOf(test)

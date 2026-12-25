@@ -43,9 +43,5 @@ class BoundPosIota(override val dimension: ResourceKey<Level>, override val pos:
                 BlockPos.CODEC.fieldOf("pos").forGetter(BoundPosIota::pos),
             ).apply(it, ::BoundPosIota)
         }
-
-        override fun validate(iota: BoundPosIota, level: ServerLevel): Boolean {
-            return iota.getGrid(level) != null
-        }
     }
 }

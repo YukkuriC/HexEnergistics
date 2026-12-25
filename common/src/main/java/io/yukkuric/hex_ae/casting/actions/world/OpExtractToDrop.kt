@@ -22,7 +22,7 @@ object OpExtractToDrop : DynamicArgAction() {
         val itemKey = bkey.key
         if (itemKey !is AEItemKey) bkey.errorInvalidType("item", argc - 1)
         val item = itemKey.item
-        val grid = bkey.getGridNonNull(level, argc - 1)
+        val grid = bkey.getGridNonNull(level)
         val pos = args.getVec3(1, argc)
         env.assertVecInRange(pos)
         val maxCount = min(if (argc > 2) args.getPositiveInt(2, argc) else Int.MAX_VALUE, item.defaultMaxStackSize)

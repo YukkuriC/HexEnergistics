@@ -2,8 +2,7 @@ package io.yukkuric.hex_ae.api.casting.iotas
 
 import appeng.api.networking.IGrid
 import io.yukkuric.hex_ae.casting.iotas.BoundPosIota
-import io.yukkuric.hex_ae.helpers.errorGridInvalid
-import io.yukkuric.hex_ae.helpers.getGridAt
+import io.yukkuric.hex_ae.helpers.*
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
@@ -20,9 +19,10 @@ interface IHasDimPos {
 
     fun getGrid(level: ServerLevel): IGrid? {
         val targetLevel = level.server.getLevel(dimension) ?: return null
+        if (!targetLevel.isLoaded(pos)) this.errorGridFailed("loaded", pos)
         return targetLevel.getGridAt(pos)
     }
 
-    fun getGridNonNull(level: ServerLevel, reverseIdx: Int) =
-        getGrid(level) ?: this.errorGridInvalid(reverseIdx)
+    fun getGridNonNull(level: ServerLevel) =
+        getGrid(level) ?: this.errorGridInvalid()
 }

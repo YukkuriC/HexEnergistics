@@ -1,7 +1,6 @@
 package io.yukkuric.hex_ae.api.casting.mishaps
 
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
-import at.petrak.hexcasting.api.casting.iota.GarbageIota
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.mishaps.Mishap
 import at.petrak.hexcasting.api.utils.TreeList
@@ -11,7 +10,6 @@ import net.minecraft.world.item.DyeColor
 
 class MishapInvalidGrid(
     val iota: IHasDimPos,
-    val reverseIdx: Int,
     val langKey: String = "invalid_grid",
     vararg val args: Any?
 ) : Mishap() {
@@ -19,6 +17,5 @@ class MishapInvalidGrid(
     override fun errorMessage(env: CastingEnvironment, errorCtx: Context) =
         error(langKey, iota.asBoundPosIota.display(), *(args.map { it.asTextPart }.toTypedArray()))
 
-    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: TreeList<Iota>) =
-        stack.updated(stack.size - 1 - reverseIdx, GarbageIota())
+    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: TreeList<Iota>) = stack
 }

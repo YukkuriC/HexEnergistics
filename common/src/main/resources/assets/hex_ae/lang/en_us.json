@@ -23,6 +23,7 @@
     "hexcasting.mishap.grid_fail.insert": "The network at %s failed to insert at %s.",
     "hexcasting.mishap.grid_fail.place": "The network at %s failed to place at %s.",
     "hexcasting.mishap.grid_fail.break": "The network at %s failed to break at %s.",
+    "hexcasting.mishap.grid_fail.loaded": "The network at %s is unloaded.",
     // action
     "hexcasting.action.hex_ae:me/storage/bind": "ME Storage Binding",
     "hexcasting.action.hex_ae:me/in/item": "ME Insert",
