@@ -2,7 +2,7 @@ package io.yukkuric.hex_ae.forge
 
 import io.yukkuric.hex_ae.HexEnergistics
 import io.yukkuric.hex_ae.HexEnergistics.CFG
-import io.yukkuric.hex_ae.casting.MyReg
+import io.yukkuric.hex_ae.registry.MyReg
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -40,7 +40,7 @@ class HexEnergisticsForge(modContainer: ModContainer) {
             }
             for (sub in MyReg::class.sealedSubclasses) {
                 val obj = sub.objectInstance!! as MyReg<Any>
-                bindReg(obj.regKey(), obj::register)
+                bindReg(obj.regKey, obj::register)
             }
         }
     }

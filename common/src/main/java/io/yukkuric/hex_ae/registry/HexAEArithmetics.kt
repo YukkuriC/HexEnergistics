@@ -1,4 +1,4 @@
-package io.yukkuric.hex_ae.casting
+package io.yukkuric.hex_ae.registry
 
 import at.petrak.hexcasting.api.casting.arithmetic.Arithmetic
 import at.petrak.hexcasting.api.casting.castables.Action

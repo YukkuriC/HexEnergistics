@@ -3,7 +3,7 @@ package io.yukkuric.hex_ae.casting.arithmetics
 import at.petrak.hexcasting.api.casting.arithmetic.Arithmetic.*
 import at.petrak.hexcasting.api.casting.asActionResult
 import io.yukkuric.hex_ae.api.casting.arithmetics.*
-import io.yukkuric.hex_ae.casting.HexAEArithmetics
+import io.yukkuric.hex_ae.registry.HexAEArithmetics
 import io.yukkuric.hex_ae.casting.iotas.*
 
 object KeyDataArith : ArithContainer {

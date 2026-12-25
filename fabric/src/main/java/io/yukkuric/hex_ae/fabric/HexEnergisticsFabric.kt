@@ -1,8 +1,7 @@
 package io.yukkuric.hex_ae.fabric
 
 import io.yukkuric.hex_ae.HexEnergistics
-import io.yukkuric.hex_ae.casting.MyReg
-import io.yukkuric.hexparse.config.HexParseConfig.bindConfigImp
+import io.yukkuric.hex_ae.registry.MyReg
 import me.shedaniel.autoconfig.AutoConfig
 import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer
 import net.fabricmc.api.ModInitializer
@@ -19,7 +18,7 @@ class HexEnergisticsFabric : ModInitializer {
     override fun onInitialize() {
         for (sub in MyReg::class.sealedSubclasses) {
             val obj = sub.objectInstance!! as MyReg<Any>
-            bindReg(obj.reg(), obj::register)
+            bindReg(obj.reg, obj::register)
         }
 
         // config init
