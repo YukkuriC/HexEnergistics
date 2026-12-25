@@ -10,7 +10,7 @@ import me.shedaniel.cloth.clothconfig.shadowed.blue.endless.jankson.Comment
 @Config(name = "HexEnergistics")
 class HexAEConfigFabric : ConfigData {
     @ConfigEntry.Gui.CollapsibleObject
-    private val common = Common()
+    val common = Common()
 
     class Common : HexAEConfigDef {
         {%- for grp in data %}

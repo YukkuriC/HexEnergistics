@@ -31,11 +31,11 @@
 - group: Display.Colors
   entries:
       - name: ColorKeyIota
-        descrip: ARGB Hex representation for the color of AE Type Iota (KeyIota)
+        descrip: ARGB Hex representation (0xAARRGGBB) for the color of AE Type Iota (KeyIota)
         default: '0xffff88ee'
       - name: ColorBoundPosIota
-        descrip: ARGB Hex representation for the color of Bound Network Position Iota (BoundPosIota)
+        descrip: ARGB Hex representation (0xAARRGGBB) for the color of Bound Network Position Iota (BoundPosIota)
         default: '0xff22ffee'
       - name: ColorBoundKeyIota
-        descrip: ARGB Hex representation for the color of Bound AE Type Iota (BoundKeyIota)
+        descrip: ARGB Hex representation (0xAARRGGBB) for the color of Bound AE Type Iota (BoundKeyIota)
         default: '0xff33aaff'
