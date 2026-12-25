@@ -1,5 +1,6 @@
 {
   "name": "hex_ae.category.patterns",
+  "advancement": "hexcasting:enlightenment",
   "icon": "ae2:controller",
   "description": "hex_ae.category.patterns.desc",
   "parent": "hexcasting:patterns",
