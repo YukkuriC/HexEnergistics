@@ -13,7 +13,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Style
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceKey
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 
 class BoundPosIota(override val dimension: ResourceKey<Level>, override val pos: BlockPos) :
