@@ -4,9 +4,11 @@ import appeng.api.stacks.*
 import io.yukkuric.hex_ae.HexEnergistics
 import io.yukkuric.hex_ae.api.casting.iotas.IHasDimPos
 import io.yukkuric.hex_ae.api.casting.iotas.IHasKey
+import io.yukkuric.hex_ae.casting.actions.storage.OpForEachMEKey
 import io.yukkuric.hex_ae.casting.iotas.*
 import io.yukkuric.hexparse.api.HexParseAPI
 import io.yukkuric.hexparse.legacy.*
+import io.yukkuric.hexparse.parsers.IotaFactory
 import io.yukkuric.hexparse.parsers.nbt2str.INbt2Str
 import io.yukkuric.hexparse.parsers.str2nbt.BaseConstParser
 import net.minecraft.core.BlockPos
@@ -69,8 +71,12 @@ object HexParseInterop {
         HexParseAPI.AddForthParser(Str2AEKey)
         HexParseAPI.AddForthParser(Str2BPos)
         HexParseAPI.AddForthParser(Str2BKey)
+        HexParseAPI.AddForthParser(Str2ForEachME)
         HexParseAPI.AddBackParser(AEKey2Str)
         HexParseAPI.AddBackParser(BPos2Str)
+        HexParseAPI.AddSpecialHandlerBackParser(OpForEachMEKey::class.java) { handler, _ ->
+            "${if (handler.forCraftable) OpForEachMEKey.ID_CRAFTABLE else OpForEachMEKey.ID_STORED}_${handler.n}"
+        }
     }
 
     object Str2AEKey : BaseConstParser.Prefix(AEKEY_PREFIX) {
@@ -92,6 +98,20 @@ object HexParseInterop {
             val (type, id, bound) = node.substring(BKEY_PREFIX.length).split(BIND_SEP)
             val (dim, pos) = parseDimPos(bound)
             return BoundKeyIota(keyFactory(type)(ResourceLocation.parse(id)), dim, pos).toNbt()
+        }
+    }
+
+    object Str2ForEachME :
+        BaseConstParser.Regex("^(${OpForEachMEKey.ID_STORED}|${OpForEachMEKey.ID_CRAFTABLE})(?:_(\\d+))?\$") {
+        override fun parse(node: String): CompoundTag {
+            val base = if (node.startsWith(OpForEachMEKey.ID_CRAFTABLE)) OpForEachMEKey.BASE_PATTERN_CRAFTABLE
+            else OpForEachMEKey.BASE_PATTERN_STORED
+            val n = node.substringAfterLast('_', "0").toInt()
+            if (n >= 1024) throw RuntimeException("$n")
+            return IotaFactory.makePattern(
+                base.signature.toAnglesString() + (0 until n).joinToString("") { if (it % 2 == 0) "ad" else "da" },
+                base.orientation
+            )
         }
     }
 

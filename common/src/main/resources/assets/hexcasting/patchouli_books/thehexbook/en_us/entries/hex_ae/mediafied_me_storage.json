@@ -25,10 +25,12 @@
         {
           "startdir": "NORTH_EAST",
           "signature": "waaw"
-        }, {
+        },
+        {
           "startdir": "SOUTH_WEST",
           "signature": "edqde"
-        }, {
+        },
+        {
           "startdir": "SOUTH_EAST",
           "signature": "ddewedd"
         }
@@ -45,7 +47,8 @@
         {
           "startdir": "NORTH_WEST",
           "signature": "qaeaq"
-        }, {
+        },
+        {
           "startdir": "SOUTH_WEST",
           "signature": "aaqwqaa"
         }
@@ -55,10 +58,55 @@
       "type": "hexcasting:pattern",
       "header": "hexcasting.action.hexcasting:abs",
       "op_id": "hexcasting:abs",
-      "anchor": "hexcasting:abs",
+      "anchor": "hex_ae:abs",
       "input": "bkey",
       "output": "int",
       "text": "book.descrip.hex_ae:abs"
-    }
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "header": "hexcasting.special.hex_ae:me/for/stored",
+      "anchor": "hex_ae:me/for/stored",
+      "input": "many, bpos, evaluatable",
+      "output": "list",
+      "text": "book.descrip.hex_ae:me/for/stored",
+      "patterns": [
+        {
+          "startdir": "WEST",
+          "signature": "qqqqqwwedea"
+        },
+        {
+          "startdir": "WEST",
+          "signature": "qqqqqwwedeaad"
+        },
+        {
+          "startdir": "WEST",
+          "signature": "qqqqqwwedeaadda"
+        }
+      ]
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "header": "hexcasting.special.hex_ae:me/for/craftable",
+      "anchor": "hex_ae:me/for/craftable",
+      "input": "many, bpos, evaluatable",
+      "output": "list",
+      "text": "book.descrip.hex_ae:me/for/craftable",
+      "patterns": [
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "aqqqqqwwedea"
+        },
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "aqqqqqwwedeaad"
+        },
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "aqqqqqwwedeaadda"
+        }
+      ]
+    },
+    "book.descrip.hex_ae:me/for.2"
   ]
 }

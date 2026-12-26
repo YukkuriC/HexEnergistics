@@ -32,6 +32,10 @@
     "hexcasting.action.hex_ae:me/out/block": "ME放置",
     "hexcasting.action.hex_ae:me/probe/item": "ME探测物品",
     "hexcasting.action.hex_ae:me/probe/fluid": "ME探测流体",
+    "hexcasting.special.hex_ae:me/for/stored": "ME盘货之策略",
+    "hexcasting.special.hex_ae:me/for/stored.n": "ME盘货之策略：%s",
+    "hexcasting.special.hex_ae:me/for/craftable": "ME盘货之策略二型",
+    "hexcasting.special.hex_ae:me/for/craftable.n": "ME盘货之策略二型：%s",
     // patchouli titles
     "hex_ae.category.patterns": "咒法能源学图案与法术",
     "hex_ae.category.patterns.desc": "物质即数据，能源即媒质",
@@ -53,5 +57,8 @@
     "book.descrip.hex_ae:bind": "将一个AE类型与一个绑定坐标结合，得到绑定索引；先后顺序不限。",
     "book.descrip.hex_ae:split": "将绑定索引拆分为AE类型与其绑定的坐标。",
     "book.descrip.hex_ae:abs": "返回该绑定索引在对应ME网络中的储量；若网络中不存有该索引则返回0。",
+    "book.descrip.hex_ae:me/for/stored": "对指定网络内所有存储类型对应的绑定类型Iota，按存储数量倒序执行给定法术。",
+    "book.descrip.hex_ae:me/for/craftable": "对指定网络内所有可合成类型对应的绑定类型Iota执行给定法术。",
+    "book.descrip.hex_ae:me/for.2": "上述2种图案类似$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$，通过图案中额外的折叠数量来控制循环中传入额外初始栈数量。",
     "foo": "bar"
 }

@@ -32,6 +32,10 @@
     "hexcasting.action.hex_ae:me/out/block": "ME Placement",
     "hexcasting.action.hex_ae:me/probe/item": "ME Probe Item",
     "hexcasting.action.hex_ae:me/probe/fluid": "ME Probe Fluid",
+    "hexcasting.special.hex_ae:me/for/stored": "ME Stocktake Gambit",
+    "hexcasting.special.hex_ae:me/for/stored.n": "ME Stocktake Gambit: %s",
+    "hexcasting.special.hex_ae:me/for/craftable": "ME Stocktake Gambit II",
+    "hexcasting.special.hex_ae:me/for/craftable.n": "ME Stocktake Gambit II: %s",
     // patchouli titles
     "hex_ae.category.patterns": "Hex Energistics Patterns & Spells",
     "hex_ae.category.patterns.desc": "Matter is data, energy is media.",
@@ -53,5 +57,8 @@
     "book.descrip.hex_ae:bind": "Binds an AE key to a bound position, producing a bound key; the order does not matter.",
     "book.descrip.hex_ae:split": "Splits a bound key into the AE key and the bound position it holds.",
     "book.descrip.hex_ae:abs": "Pushes the amount of the key held in the bound key's ME network; pushes 0 if the network does not hold that key.",
+    "book.descrip.hex_ae:me/for/stored": "Casts the given spell on the bound keys of every stored type in the given network, in descending order of stored amount.",
+    "book.descrip.hex_ae:me/for/craftable": "Casts the given spell on the bound keys of every craftable type in the given network.",
+    "book.descrip.hex_ae:me/for.2": "The two patterns above are similar to $(l:patterns/meta#hexcasting:for_each)$(action)Thoth's Gambit/$, the number of extra folds in the pattern controls how many extra initial stack values are passed into the loop.",
     "foo": "bar"
 }
